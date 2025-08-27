@@ -1,0 +1,33 @@
+body{
+    margin: 10px;
+    background-image: url("imagem/fundo.png");
+ // Jogo Pedra, Papel ou Tesoura
+
+ // Opções possíveis
+  const opcoes = ["pedra", "papel", "tesoura"];
+
+ // Usuário escolhe
+ let usuario = prompt("Escolha: pedra, papel ou tesoura").toLowerCase();
+
+ // Computador escolhe (gera número aleatório entre 0 e 2)
+ let numeroAleatorio = Math.floor(Math.random() * 3);
+ let computador = opcoes[numeroAleatorio];
+
+ console.log("Você escolheu: " + usuario);
+ console.log("Computador escolheu: " + computador);
+
+ // Determinar vencedor
+ if (usuario === computador) {
+    console.log("Empate!");
+ } else if (
+    (usuario === "pedra" && computador === "tesoura") ||
+    (usuario === "papel" && computador === "pedra") ||
+    (usuario === "tesoura" && computador === "papel")
+) {
+    console.log("Você venceu! 🎉");
+} else if (opcoes.includes(usuario)) {
+    console.log("Computador venceu! 😢");
+} else {
+    console.log("Opção inválida. Tente novamente.");
+}
+}
